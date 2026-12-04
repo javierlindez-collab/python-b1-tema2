@@ -67,13 +67,34 @@ Exemple:
 
 
 def calculate_max_and_min(list_numbers):
-    # Write here your code
-    pass
+    """
+    """
+    try:
+        menor = list_numbers[0]
+        mayor = list_numbers[0]
+        print(f"menor = {menor}")
+        print(f"mayor = {mayor}")
+        
+        for n in list_numbers:
+            if n < menor:
+                menor = n
+                print(f"menor = {menor}")
+            elif n > mayor:
+                mayor = n
+                print(f"mayor = {mayor}")
+
+        return menor, mayor
+
+    except TypeError:
+        print("Error de tipo")
+    except IndexError:
+        print("La lista está vacía")
 
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
 
-# print(
-#     "\nResult: ", calculate_max_and_min([10, 5.1, 0, -2, 31, 55, 70, -10, 200, -55.55])
-# )
+#print(
+#    "\nResult: ", calculate_max_and_min([10, 5.1, 0, -2, 31, 55, 70, -10, 200, -55.55])
+#)
+print(calculate_max_and_min([10, 5.1, 0, -2, 31, 55, 70, -10, 200, -55.55]))

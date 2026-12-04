@@ -49,9 +49,22 @@ Exemple:
 
 
 def kg_to_lb(kg):
-    # Write here your code
-    pass
+    """
+    Recibe un número de kilos en entero o decimal y devuelve su equivalente en libras
+    Si los kilos no vienen en formato numérico lanza un error TypeError
+    Y si el número de kilos es cero o negativo lanza un ValueError
+    """
+    PESO_1KG_EN_LIBRAS = 2.20462262
 
+    try:
+        if kg <= 0:
+            raise ValueError("El valor de los kilos debe ser mayor que cero.")
+        else:
+            libras = round(kg * PESO_1KG_EN_LIBRAS, 2)
+            return libras
+    except TypeError:
+        raise TypeError("Introduzca un valor numérico.")   
+    
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
